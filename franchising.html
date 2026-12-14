@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franchising — Rucksack Inn (Prototype)</title>
+<style>
+body{background:#F7F7F7;color:#1A1600;font-family:Poppins,system-ui,sans-serif;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:64px 24px}
+a.button{display:inline-block;margin-top:24px;background:#C00E0E;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border:2px solid #1A1600;box-shadow:4px 4px 0 #1A1600}
+</style><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><style id="prototype-font-normalize">*{font-family:'Poppins',sans-serif!important}.material-symbols-outlined{font-family:'Material Symbols Outlined'!important}.font-margin-note,[class*="margin-note"]{font-family:'Caveat',cursive!important}[style*="Caveat"]{font-family:'Caveat',cursive!important}body{line-height:1.65!important}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"><style id="proto-icon-fix">.material-symbols-outlined{font-family:'Material Symbols Outlined'!important;font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}</style></head><body><div class="wrap">
+<p>Rucksack Inn — Prototype</p>
+<h1>Franchising</h1>
+<p>Kriteria kemitraan franchise: Personality, Hardware, Software; kapasitas 150–300 tamu dan masa sewa minimum 10 tahun (PRD 10.8).</p>
+<p><em>Prototype placeholder — halaman ini belum dirancang di Stitch dan akan dibangun pada fase implementasi Laravel + Filament.</em></p>
+<a class="button" href="homepage.html">Back to Homepage</a>
+</div><script>window.dataLayer=window.dataLayer||[];document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.href||'';var prov=h.indexOf('cloudbeds.com')>-1?'cloudbeds':h.indexOf('ipms247.com')>-1?'ezee':h.indexOf('myxcaliber.com')>-1?'xcaliber':null;if(prov){window.dataLayer.push({event:'booking_click',provider:prov,page:location.pathname});}});</script><!-- rucksack-booking-modal:start -->
+<style id="booking-modal-css">
+.bm-overlay{position:fixed;inset:0;z-index:120;background:rgba(26,22,0,.62);display:flex;align-items:flex-start;justify-content:center;padding:20px 14px;overflow-y:auto}
+.bm-overlay[hidden]{display:none!important}
+.bm-dialog{background:#fffdf4;color:#1a1600;border:2px solid #1a1600;box-shadow:8px 8px 0 #1a1600;max-width:580px;width:100%;padding:22px 22px 18px;animation:bm-in .18s ease-out}
+@keyframes bm-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.bm-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:2px solid #1a1600;padding-bottom:12px;margin-bottom:14px}
+.bm-kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8a0000;margin:0 0 4px}
+.bm-dialog h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+.bm-dialog p{line-height:1.5}
+.bm-desc{font-size:14px;margin:0;color:#3d3a2e}
+.bm-close{min-width:44px;min-height:44px;border:2px solid #1a1600;background:#fff;color:#1a1600;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.bm-close:hover{background:#ffd21f}
+.bm-context{background:#ffd21f;border:2px solid #1a1600;padding:8px 12px;font-size:14px;font-weight:700;margin:0 0 14px}
+.bm-field{margin-bottom:12px}
+.bm-field label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.bm-field select,.bm-field input{width:100%;min-height:44px;border:2px solid #1a1600;background:#fff;color:#1a1600;padding:8px 10px;font-size:16px;font-family:inherit;border-radius:0}
+.bm-field select:focus,.bm-field input:focus,.bm-close:focus,.bm-submit:focus{outline:3px solid #ffd21f;outline-offset:2px}
+.bm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bm-grid3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px}
+.bm-nights{font-size:14px;font-weight:700;margin:4px 0 8px}
+.bm-note{font-size:13px;color:#4a4636;margin:0 0 10px}
+.bm-error{font-size:14px;font-weight:700;color:#8a0000;background:#ffe1e1;border:2px solid #8a0000;padding:9px 12px;margin:0 0 12px}
+.bm-error[hidden]{display:none}
+.bm-status{font-size:14px;font-weight:700;color:#14532d;background:#e3f6e8;border:2px solid #14532d;padding:9px 12px;margin:0 0 12px}
+.bm-status[hidden]{display:none}
+.bm-submit{width:100%;min-height:48px;background:#c00e0e;color:#fff;border:2px solid #1a1600;box-shadow:4px 4px 0 #1a1600;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;padding:10px 14px}
+.bm-submit:hover{background:#a00b0b}
+.bm-fineprint{font-size:13px;color:#4a4636;margin:12px 0 0}
+.bm-fineprint a{color:#8a0000;font-weight:700}
+.rbs-results{max-width:1100px;margin:28px auto;padding:0 16px}
+.rbs-box{background:#fffdf4;color:#1a1600;border:2px solid #1a1600;box-shadow:8px 8px 0 #1a1600;padding:20px}
+.rbs-box h2:focus{outline:3px solid #ffd21f;outline-offset:3px}
+.rbs-meta{font-weight:700;line-height:1.5;margin:0 0 6px}
+.rbs-note{color:#4a4636;font-size:14px;line-height:1.5;margin:0 0 8px}
+.rbs-actions{margin:12px 0 4px}
+.rbs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.rbs-card{border:2px solid #1a1600;background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px}
+.rbs-card-selected{background:#fff6d6;box-shadow:4px 4px 0 #1a1600}
+.rbs-badge{display:inline-block;background:#ffd21f;border:2px solid #1a1600;color:#1a1600;font-size:12px;font-weight:700;padding:2px 8px;width:fit-content}
+.rbs-card h3{margin:0;font-size:18px;line-height:1.25}
+.rbs-price{font-weight:700;margin:0;line-height:1.45}
+.rbs-total{font-size:13px;color:#4a4636;margin:0;line-height:1.45}
+.rbs-continue{margin-top:auto;min-height:44px;background:#c00e0e;color:#fff;border:2px solid #1a1600;font-weight:700;cursor:pointer;font-family:inherit;padding:9px 12px;font-size:15px}
+.rbs-continue:hover{background:#a00b0b}
+.rbs-change{min-height:44px;background:#fff;color:#1a1600;border:2px solid #1a1600;font-weight:700;cursor:pointer;padding:8px 14px;font-family:inherit}
+.rbs-change:hover{background:#ffd21f}
+.rbs-continue:focus,.rbs-change:focus{outline:3px solid #ffd21f;outline-offset:2px}
+@media(max-width:560px){.bm-grid2,.bm-grid3{grid-template-columns:1fr}.bm-dialog h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.bm-dialog{animation:none}}
+</style>
+<div class="bm-overlay" id="booking-modal" hidden>
+  <div class="bm-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" aria-describedby="booking-modal-desc">
+    <div class="bm-head">
+      <div>
+        <p class="bm-kicker">Book direct &middot; Best prices</p>
+        <h2 id="booking-modal-title">Check availability</h2>
+        <p class="bm-desc" id="booking-modal-desc">Pick your inn and dates &mdash; then finish booking on the official engine. No payment is taken on this site.</p>
+      </div>
+      <button type="button" class="bm-close" id="booking-modal-close" aria-label="Close booking form">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <p class="bm-context" id="booking-modal-context" hidden></p>
+    <form id="booking-modal-form" novalidate>
+      <div class="bm-field">
+        <label for="bm-property">Property</label>
+        <select id="bm-property">
+          <option value="temple">Rucksack Inn Temple Street &ndash; Chinatown (Singapore)</option>
+          <option value="tyrwhitt">Rucksack Inn Tyrwhitt Road &ndash; Lavender (Singapore)</option>
+          <option value="siargao">Rucksack Inn Siargao (Philippines)</option>
+          <option value="melaka">Rucksack Inn Premium Melaka (Malaysia)</option>
+        </select>
+      </div>
+      <div class="bm-grid2">
+        <div class="bm-field">
+          <label for="bm-checkin">Check-in</label>
+          <input type="date" id="bm-checkin">
+        </div>
+        <div class="bm-field">
+          <label for="bm-checkout">Check-out</label>
+          <input type="date" id="bm-checkout">
+        </div>
+      </div>
+      <div class="bm-grid3">
+        <div class="bm-field">
+          <label for="bm-adults">Adults</label>
+          <input type="number" id="bm-adults" min="1" max="20" value="1">
+        </div>
+        <div class="bm-field">
+          <label for="bm-children">Children</label>
+          <input type="number" id="bm-children" min="0" max="20" value="0">
+        </div>
+        <div class="bm-field">
+          <label for="bm-promo">Promo code (optional)</label>
+          <input type="text" id="bm-promo" autocomplete="off" placeholder="Private code, if you have one">
+        </div>
+      </div>
+      <p class="bm-nights" id="booking-modal-nights" aria-live="polite"></p>
+      <p class="bm-note" id="booking-modal-note"></p>
+      <p class="bm-error" id="booking-modal-error" aria-live="polite" hidden></p>
+      <p class="bm-status" id="booking-modal-status" aria-live="polite" hidden></p>
+      <button type="submit" class="bm-submit">Search rooms</button>
+      <p class="bm-fineprint">Results appear on this page first. You only continue to the official engine when you choose a room. Booking for a group? <a href="group-bookings.html">Use the Group Bookings enquiry</a> instead.</p>
+    </form>
+  </div>
+</div>
+<script id="booking-modal-js">
+(function(){
+  var overlay=document.getElementById("booking-modal");
+  var form=document.getElementById("booking-modal-form");
+  if(!overlay||!form)return;
+  var ENGINES={
+    temple:"https://us1.cloudbeds.com/en/reservation/735Umk/?currency=sgd&checkin=&checkout=",
+    tyrwhitt:"https://us1.cloudbeds.com/reservation/ocCj50?currency=sgd&checkin=&checkout=",
+    siargao:"https://live.ipms247.com/booking/roomlist-rucksackinnsiargao-be",
+    melaka:"https://myxcaliber.com/ibe/b/Rucksack-Inn-Premium-Melaka#/room"
+  };
+  var PROVIDER={temple:"cloudbeds",tyrwhitt:"cloudbeds",siargao:"ezee",melaka:"xcaliber"};
+  var PROPERTY_LABELS={temple:"Rucksack Inn Temple Street \u2013 Chinatown (Singapore)",tyrwhitt:"Rucksack Inn Tyrwhitt Road \u2013 Lavender (Singapore)",siargao:"Rucksack Inn Siargao (Philippines)",melaka:"Rucksack Inn Premium Melaka (Malaysia)"};
+  // Room names and Sample nightly rates copied from the room cards already published on each property page. Amount 0 = no price shown on that card, so no price is shown in results either.
+  var ROOMS={
+    temple:[["Private 4 Bed with Shared Bathroom","",0],["Private 6 Bed with Shared Bathroom","SGD",148],["Single Bed in 4-Bed Mixed Dorm","SGD",32],["Single Lower Bed in 4-Bed Mixed Dorm","SGD",32],["Single Bed in 6-Bed Mixed Dorm","SGD",32],["Single Lower Bed in 6-Bed Mixed Dorm","SGD",30],["Single Bed in 8-Bed Mixed Dorm","SGD",30],["Single Lower Bed in 8-Bed Mixed Dorm","SGD",28],["Single Bed in 10-Bed Mixed Dorm","SGD",28],["Single Lower Bed in 10-Bed Mixed Dorm","SGD",28]],
+    tyrwhitt:[["Single Bed in 10-Bed Mixed Dormitory","",0],["Private Room with 10 Beds","SGD",238],["1 Bed in 6 Beds Mix Dorm","SGD",32],["Private Room with 6 Beds","SGD",148],["1 Bed in 4 Beds Mix Dorm","SGD",32],["Private Room with 4 Beds","SGD",118],["Private Room with 6 Beds Ensuite Bathroom","SGD",172],["Private Room with Queen + Single Bed","SGD",138],["1 Bed in 6 Beds Female Dorm","SGD",30]],
+    siargao:[["Single Bed in 10 Beds Mix Dorm (Share Bathroom)","",0],["Single Bed in 6 Beds Mix Dorm (Share Bathroom)","PHP",650],["Single Bed in 4 Beds Mix Dorm (Ensuite Bathroom)","PHP",650],["Single Bed in 4 Beds Female Dorm (Ensuite Bathroom)","PHP",850],["Single Bed in 4 Beds Female Dorm (Shared Ensuite)","PHP",750],["Private King/Twin Room (Ensuite Bathroom)","PHP",3200]],
+    melaka:[["Twin Beds","MYR",216],["Queen Beds","MYR",240],["King Beds","MYR",288],["Triple Beds","MYR",312],["Family Suite","MYR",428],["Garden Suite with Bath Tub","MYR",489],["1 Bed in 6 Male Dorm","MYR",53],["1 Bed in 4 Female Dorm","MYR",67]]
+  };
+  var propEl=document.getElementById("bm-property"), inEl=document.getElementById("bm-checkin"), outEl=document.getElementById("bm-checkout"),
+      adEl=document.getElementById("bm-adults"), chEl=document.getElementById("bm-children"), promoEl=document.getElementById("bm-promo"),
+      nightsEl=document.getElementById("booking-modal-nights"), noteEl=document.getElementById("booking-modal-note"),
+      errEl=document.getElementById("booking-modal-error"), statusEl=document.getElementById("booking-modal-status"),
+      ctxEl=document.getElementById("booking-modal-context"), closeBtn=document.getElementById("booking-modal-close");
+  var lastTrigger=null, lastContext="";
+  function pad(n){return (n<10?"0":"")+n;}
+  function fmt(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  function parseDate(v){return v?new Date(v+"T00:00:00"):null;}
+  function plusDays(base,n){var d=new Date(base);d.setDate(d.getDate()+n);return d;}
+  function nightsBetween(){var a=parseDate(inEl.value),b=parseDate(outEl.value);if(!a||!b)return null;return Math.round((b-a)/86400000);}
+  function syncNights(){
+    var n=nightsBetween();
+    if(n===null){nightsEl.textContent="";return;}
+    if(n<1){nightsEl.textContent="Check-out must be after check-in.";return;}
+    nightsEl.textContent=n+(n===1?" night":" nights")+" \u00b7 "+inEl.value+" \u2192 "+outEl.value;
+  }
+  function updateNote(){
+    var k=propEl.value;
+    if(k==="temple"||k==="tyrwhitt")noteEl.textContent="Your dates and guests will be carried over to Cloudbeds (the stay is highlighted there, not locked).";
+    else if(k==="siargao")noteEl.textContent="Prototype note: date forwarding to the eZee booking page is not available yet \u2014 you will pick your dates there. Live prices load there.";
+    else noteEl.textContent="Prototype note: date forwarding to the Xcaliber booking page is not available yet \u2014 you will pick your dates there. Live prices load there.";
+  }
+  function ensureDefaults(){
+    var today=new Date();
+    if(!inEl.value)inEl.value=fmt(today);
+    var minOut=fmt(plusDays(parseDate(inEl.value)||today,1));
+    outEl.min=minOut;
+    if(!outEl.value||outEl.value<=inEl.value)outEl.value=minOut;
+    inEl.min=fmt(today);
+  }
+  function keyForText(text){
+    var t=(text||"").toLowerCase();
+    if(t.indexOf("tyrwhitt")>-1)return "tyrwhitt";
+    if(t.indexOf("temple")>-1)return "temple";
+    if(t.indexOf("siargao")>-1)return "siargao";
+    if(t.indexOf("melaka")>-1)return "melaka";
+    return "";
+  }
+  function keyForHref(href){
+    var h=href||"";
+    if(h.indexOf("735Umk")>-1)return "temple";
+    if(h.indexOf("ocCj50")>-1)return "tyrwhitt";
+    if(h.indexOf("ipms247")>-1)return "siargao";
+    if(h.indexOf("myxcaliber")>-1)return "melaka";
+    if(h.indexOf("temple-street")>-1)return "temple";
+    if(h.indexOf("tyrwhitt")>-1)return "tyrwhitt";
+    if(h.indexOf("siargao")>-1)return "siargao";
+    if(h.indexOf("melaka")>-1)return "melaka";
+    return "";
+  }
+  function keyForPage(){
+    var p=location.pathname.toLowerCase();
+    if(p.indexOf("temple-street")>-1)return "temple";
+    if(p.indexOf("tyrwhitt")>-1)return "tyrwhitt";
+    if(p.indexOf("siargao")>-1)return "siargao";
+    if(p.indexOf("melaka")>-1)return "melaka";
+    return "";
+  }
+  function valByIds(ids){for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value;}return "";}
+  function pageBookingFields(){
+    return {
+      checkin:valByIds(["checkin-date","header-checkin","bm-checkin"]),
+      checkout:valByIds(["checkout-date","header-checkout","bm-checkout"]),
+      adults:valByIds(["adults-count","header-adults"]),
+      children:valByIds(["children-count","header-children"])
+    };
+  }
+  function fieldsFromForm(f){
+    var out={};
+    if(!f)return out;
+    var sel=f.querySelector("select");
+    if(sel){var opt=sel.options[sel.selectedIndex];out.property=keyForText(sel.value+" "+(opt?opt.text:""));}
+    var dates=f.querySelectorAll('input[type="date"]');
+    if(dates[0])out.checkin=dates[0].value;
+    if(dates[1])out.checkout=dates[1].value;
+    var nums=f.querySelectorAll('input[type="number"]');
+    if(nums[0])out.adults=nums[0].value;
+    if(nums[1])out.children=nums[1].value;
+    var promo=f.querySelector('input[name="promo"]');
+    if(promo)out.promo=promo.value;
+    return out;
+  }
+  function contextFromTrigger(el){
+    if(!el||!el.parentElement)return "";
+    var node=el.parentElement;
+    for(var i=0;i<4&&node&&node!==document.body;i++){
+      var h=node.querySelector?node.querySelector("h2,h3,h4"):null;
+      if(h){var t=(h.textContent||"").trim().replace(/\s+/g," ");if(t.length>=3&&t.length<=90&&t.toLowerCase().indexOf("check availability")<0)return t;}
+      node=node.parentElement;
+    }
+    return "";
+  }
+  function showError(msg){errEl.textContent=msg;errEl.hidden=false;statusEl.hidden=true;}
+  function clearMessages(){errEl.hidden=true;errEl.textContent="";statusEl.hidden=true;statusEl.textContent="";}
+  function openModal(opts){
+    opts=opts||{};
+    lastTrigger=opts.trigger||document.activeElement;
+    var prop=opts.property||keyForPage()||propEl.value||"temple";
+    if(!ENGINES[prop])prop="temple";
+    propEl.value=prop;
+    if(opts.checkin)inEl.value=opts.checkin;
+    if(opts.checkout)outEl.value=opts.checkout;
+    if(opts.adults)adEl.value=opts.adults;
+    if(opts.children!==undefined&&opts.children!==null&&opts.children!=="")chEl.value=opts.children;
+    if(opts.promo!==undefined&&opts.promo!==null)promoEl.value=opts.promo;
+    ensureDefaults();
+    var ctx=opts.context||"";
+    lastContext=ctx;
+    if(ctx){ctxEl.textContent="Selected: "+ctx;ctxEl.hidden=false;}else{ctxEl.hidden=true;ctxEl.textContent="";}
+    clearMessages();
+    updateNote();syncNights();
+    overlay.hidden=false;
+    document.body.style.overflow="hidden";
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:"booking_modal_open",property:prop,trigger:(opts.label||"").slice(0,60),page:location.pathname});
+    setTimeout(function(){propEl.focus();},0);
+  }
+  function closeModal(){
+    overlay.hidden=true;
+    document.body.style.overflow="";
+    if(lastTrigger&&lastTrigger.focus)lastTrigger.focus();
+  }
+  function focusables(){
+    return overlay.querySelectorAll('a[href],button:not([disabled]),select,input:not([disabled])');
+  }
+  overlay.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){e.preventDefault();closeModal();}
+    if(e.key!=="Tab")return;
+    var f=focusables();if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+  overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
+  closeBtn.addEventListener("click",closeModal);
+  propEl.addEventListener("change",function(){updateNote();});
+  inEl.addEventListener("change",function(){
+    if(!inEl.value)return;
+    var minOut=fmt(plusDays(parseDate(inEl.value),1));
+    outEl.min=minOut;
+    if(!outEl.value||outEl.value<=inEl.value)outEl.value=minOut;
+    syncNights();
+  });
+  outEl.addEventListener("change",syncNights);
+  function fmtMoney(amount){return amount.toLocaleString("en-US");}
+  function buildEngineUrl(key,checkin,checkout,adults,children,promo){
+    var url=new URL(ENGINES[key]);
+    if(key==="temple"||key==="tyrwhitt"){
+      url.searchParams.set("checkin",checkin);
+      url.searchParams.set("checkout",checkout);
+      url.searchParams.set("adults",String(adults));
+      url.searchParams.set("kids",String(children));
+      if(promo)url.hash="#promo="+encodeURIComponent(promo);
+    }
+    return url.toString();
+  }
+  function renderResults(o){
+    var existing=document.getElementById("rbs-results");
+    if(existing&&existing.parentNode)existing.parentNode.removeChild(existing);
+    var rooms=ROOMS[o.key]||[];
+    var ctxNorm=(lastContext||"").trim().toLowerCase();
+    var section=document.createElement("section");
+    section.className="rbs-results";
+    section.id="rbs-results";
+    section.setAttribute("aria-labelledby","rbs-results-title");
+    var box=document.createElement("div");box.className="rbs-box";
+    var kicker=document.createElement("p");kicker.className="bm-kicker";kicker.textContent="Search results on this page";
+    var title=document.createElement("h2");title.id="rbs-results-title";title.tabIndex=-1;
+    title.textContent="Rooms at "+(PROPERTY_LABELS[o.key]||o.key);
+    title.style.cssText="font-size:26px;line-height:1.2;margin:0 0 8px";
+    var meta=document.createElement("p");meta.className="rbs-meta";
+    meta.textContent=o.checkin+" \u2192 "+o.checkout+" \u00b7 "+o.nights+(o.nights===1?" night":" nights")+" \u00b7 "+o.adults+" adult"+(o.adults===1?"":"s")+" \u00b7 "+o.children+" child"+(o.children===1?"":"ren");
+    var note=document.createElement("p");note.className="rbs-note";
+    if(o.key==="temple"||o.key==="tyrwhitt"){
+      note.textContent="Sample nightly rates below are copied from this site's room cards, for comparison only. Live availability and the final price load on Cloudbeds when you continue \u2014 your dates and guests are carried over and the stay is highlighted there.";
+    }else{
+      note.textContent="Sample nightly rates below are copied from this site's room cards, for comparison only. Live availability and the final price load on the official booking engine when you continue \u2014 date forwarding to that engine is not available yet in this prototype, so you will pick your dates there.";
+    }
+    var actions=document.createElement("div");actions.className="rbs-actions";
+    var changeBtn=document.createElement("button");changeBtn.type="button";changeBtn.className="rbs-change";changeBtn.textContent="Change dates or guests";
+    changeBtn.addEventListener("click",function(){
+      openModal({trigger:changeBtn,property:o.key,checkin:o.checkin,checkout:o.checkout,adults:String(o.adults),children:String(o.children),promo:o.promo||"",context:lastContext,label:"Change search"});
+    });
+    actions.appendChild(changeBtn);
+    var grid=document.createElement("div");grid.className="rbs-grid";
+    rooms.forEach(function(r){
+      var name=r[0],ccy=r[1],amount=r[2];
+      var selected=ctxNorm&&name.toLowerCase()===ctxNorm;
+      var card=document.createElement("article");card.className="rbs-card"+(selected?" rbs-card-selected":"");
+      if(selected){var badge=document.createElement("span");badge.className="rbs-badge";badge.textContent="Your selection";card.appendChild(badge);}
+      var h=document.createElement("h3");h.textContent=name;card.appendChild(h);
+      var price=document.createElement("p");price.className="rbs-price";
+      if(amount>0){
+        price.textContent=ccy+" "+fmtMoney(amount)+" / night \u00b7 Sample \u00b7 Direct rate";
+        card.appendChild(price);
+        var total=document.createElement("p");total.className="rbs-total";
+        total.textContent="Sample total for "+o.nights+(o.nights===1?" night":" nights")+": "+ccy+" "+fmtMoney(amount*o.nights)+" (taxes and fees are confirmed on the official engine)";
+        card.appendChild(total);
+      }else{
+        price.textContent="Live price on the official engine";
+        card.appendChild(price);
+      }
+      var btn=document.createElement("button");btn.type="button";btn.className="rbs-continue";btn.textContent="Continue to official engine";
+      btn.addEventListener("click",function(){
+        var url=buildEngineUrl(o.key,o.checkin,o.checkout,o.adults,o.children,o.promo);
+        window.dataLayer=window.dataLayer||[];
+        window.dataLayer.push({event:"booking_click",provider:PROVIDER[o.key],property:o.key,page:location.pathname,nights:o.nights,adults:o.adults,children:o.children,room:name,source:"booking_results"});
+        window.dataLayer.push({event:"booking_result_continue",provider:PROVIDER[o.key],property:o.key,page:location.pathname,room:name});
+        window.open(url,"_blank","noopener");
+      });
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+    box.appendChild(kicker);box.appendChild(title);box.appendChild(meta);box.appendChild(note);box.appendChild(actions);box.appendChild(grid);
+    section.appendChild(box);
+    var footer=document.querySelector("footer");
+    if(footer&&footer.parentNode){footer.parentNode.insertBefore(section,footer);}
+    else{var main=document.querySelector("main");if(main)main.appendChild(section);else overlay.parentNode.insertBefore(section,overlay);}
+    overlay.hidden=true;
+    document.body.style.overflow="";
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:"booking_search_results",property:o.key,provider:PROVIDER[o.key],page:location.pathname,nights:o.nights,adults:o.adults,children:o.children,resultCount:rooms.length});
+    try{title.focus({preventScroll:true});}catch(err){title.focus();}
+    var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(inEl.value&&outEl.value){var rawN=nightsBetween();if(rawN!==null&&rawN<1){showError("Please pick a check-out date after your check-in date.");outEl.focus();return;}}
+    ensureDefaults();
+    var n=nightsBetween();
+    if(!inEl.value||!outEl.value||n===null||n<1){showError("Please pick a check-out date after your check-in date.");outEl.focus();return;}
+    var adults=parseInt(adEl.value,10);
+    if(!adults||adults<1){showError("Please add at least 1 adult.");adEl.focus();return;}
+    var children=parseInt(chEl.value||"0",10);if(isNaN(children)||children<0)children=0;
+    var key=propEl.value;
+    var promo=(promoEl.value||"").trim();
+    clearMessages();
+    renderResults({key:key,checkin:inEl.value,checkout:outEl.value,nights:n,adults:adults,children:children,promo:promo});
+  });
+  function isBookingCta(a){
+    var text=((a.textContent||"").trim().replace(/\s+/g," "));
+    var href=a.getAttribute("href")||"";
+    if(!text)return false;
+    if(href.indexOf("group-bookings")>-1)return false;
+    if((a.getAttribute("aria-label")||"").toLowerCase()==="search availability")return "search";
+    if(a.id&&a.id.indexOf("search-availability")>-1)return "search";
+    if(/cloudbeds\.com|ipms247\.com|myxcaliber\.com/.test(href))return true;
+    if(href.indexOf("#booking-bar")>-1||href.indexOf("homepage.html#booking-bar")>-1)return true;
+    if(href==="#footer-booking"&&/^book/i.test(text))return true;
+    if(/^(book now|book direct|book your|check availability|reserve)/i.test(text))return true;
+    if(/^book (room|bed|suite|now)\b/i.test(text))return true;
+    return false;
+  }
+  document.querySelectorAll("a").forEach(function(a){if(isBookingCta(a)&&isBookingCta(a)!=="search")a.setAttribute("aria-haspopup","dialog");});
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("a,button"):null;
+    if(!a||overlay.contains(a))return;
+    var kind=isBookingCta(a);
+    if(!kind){
+      if(a.tagName==="BUTTON"&&(a.getAttribute("aria-label")||"").toLowerCase()==="search availability")kind="search";
+      else return;
+    }
+    e.preventDefault();e.stopPropagation();
+    var data=pageBookingFields();
+    var prop="";
+    if(a.dataset&&a.dataset.property)prop=keyForText(a.dataset.property);
+    if(!prop)prop=keyForHref(a.getAttribute("href")||"");
+    if(!prop)prop=keyForPage();
+    if(kind==="search"){
+      var panelForm=document.getElementById("header-availability-form")||document.querySelector("#availability-panel form, #search-availability-panel form");
+      var pf=fieldsFromForm(panelForm);
+      if(pf.property)prop=pf.property;
+      if(pf.checkin)data.checkin=pf.checkin;
+      if(pf.checkout)data.checkout=pf.checkout;
+      if(pf.adults)data.adults=pf.adults;
+      if(pf.children)data.children=pf.children;
+    }
+    openModal({trigger:a,property:prop,checkin:data.checkin,checkout:data.checkout,adults:data.adults,children:data.children,context:contextFromTrigger(a),label:(a.textContent||"").trim()});
+  },true);
+  document.addEventListener("submit",function(e){
+    var f=e.target;
+    if(!f||overlay.contains(f))return;
+    if(f.id==="group-booking-form"||f.id==="newsletter-form")return;
+    if(f.classList&&f.classList.contains("waitlist-form"))return;
+    var action=f.getAttribute("action")||"";
+    var inPanel=f.closest&&f.closest("#availability-panel,#search-availability-panel");
+    var isMiniFooterBooking=!!f.querySelector('select[name="property"]')&&(action.indexOf("book")>-1);
+    if(!(f.id==="booking-form"||f.id==="header-availability-form"||inPanel||isMiniFooterBooking||action.indexOf("/book")>-1||action.indexOf("../book")>-1))return;
+    e.preventDefault();e.stopPropagation();
+    var data=fieldsFromForm(f);
+    var trigger=f.querySelector('button[type="submit"],button,input[type="submit"]')||f;
+    openModal({trigger:trigger,property:data.property||keyForPage(),checkin:data.checkin,checkout:data.checkout,adults:data.adults,children:data.children,context:"",label:"form"});
+  },true);
+})();
+</script>
+<!-- rucksack-booking-modal:end -->
+
+</body></html>

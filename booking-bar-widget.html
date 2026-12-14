@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Rucksack Inn — Booking Bar Widget</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      font-family: 'Poppins', sans-serif;
+      color: #1A1600;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .hard-shadow { box-shadow: 4px 4px 0px #1A1600; }
+    .hard-shadow-sm { box-shadow: 2px 2px 0px #1A1600; }
+    .tactile-btn {
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tactile-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px #1A1600; }
+    .tactile-btn:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #1A1600; }
+    :focus-visible {
+      outline: 3px solid #1A1600;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tactile-btn { transition: none !important; }
+      .tactile-btn:hover, .tactile-btn:active { transform: none !important; }
+    }
+  </style>
+<style id="prototype-font-normalize">*{font-family:'Poppins',sans-serif!important}.material-symbols-outlined{font-family:'Material Symbols Outlined'!important}.font-margin-note,[class*="margin-note"]{font-family:'Caveat',cursive!important}[style*="Caveat"]{font-family:'Caveat',cursive!important}body{line-height:1.65!important}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"><style id="proto-icon-fix">.material-symbols-outlined{font-family:'Material Symbols Outlined'!important;font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}</style></head>
+<body class="p-4">
+  <div class="w-full max-w-[1000px] bg-[#FFFFFF] border-2 border-[#1A1600] rounded-2xl hard-shadow p-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b-2 border-[#1A1600] pb-2.5">
+      <div class="flex items-center gap-2">
+        <svg aria-hidden="true" class="w-5 h-5 text-[#C00E0E] shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+          <path d="M13 5v2"/>
+          <path d="M13 17v2"/>
+          <path d="M13 11v2"/>
+        </svg>
+        <h2 class="text-[20px] font-bold leading-snug text-[#1A1600]">Book Direct for the Best Prices</h2>
+      </div>
+      <span class="text-[13px] font-medium text-[#5C594E]">1 room/bed</span>
+    </div>
+
+    <form class="grid grid-cols-1 md:grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_minmax(0,1.1fr)_74px_82px_auto] gap-3 items-end" id="booking-form">
+      <div>
+        <label class="block text-[13px] font-semibold uppercase tracking-wide mb-1 text-[#1A1600]" for="booking-property">Where do you want to go?</label>
+        <select class="w-full min-h-[44px] bg-[#FFFFFF] border-2 border-[#1A1600] rounded-lg px-3 text-[14px] text-[#1A1600] focus:border-[#C00E0E] focus:ring-0" id="booking-property">
+          <option>Rucksack Inn Temple Street - Chinatown (Singapore)</option>
+          <option>Rucksack Inn Tyrwhitt Road - Lavender (Singapore)</option>
+          <option>Rucksack Inn Siargao (Philippines)</option>
+          <option>Rucksack Inn Premium Melaka (Malaysia)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[13px] font-semibold uppercase tracking-wide mb-1 text-[#1A1600]" for="checkin-date">Check-in</label>
+        <input class="w-full min-h-[44px] bg-[#FFFFFF] border-2 border-[#1A1600] rounded-lg px-3 text-[14px] text-[#1A1600] focus:border-[#C00E0E] focus:ring-0" id="checkin-date" type="date">
+      </div>
+      <div>
+        <label class="block text-[13px] font-semibold uppercase tracking-wide mb-1 text-[#1A1600]" for="checkout-date">Check-out</label>
+        <input class="w-full min-h-[44px] bg-[#FFFFFF] border-2 border-[#1A1600] rounded-lg px-3 text-[14px] text-[#1A1600] focus:border-[#C00E0E] focus:ring-0" id="checkout-date" type="date">
+      </div>
+      <div>
+        <label class="block text-[13px] font-semibold uppercase tracking-wide mb-1 text-[#1A1600]" for="adults-count">Adults</label>
+        <input class="w-full min-h-[44px] bg-[#FFFFFF] border-2 border-[#1A1600] rounded-lg px-2 text-[14px] text-[#1A1600] focus:border-[#C00E0E] focus:ring-0" id="adults-count" min="1" type="number" value="1">
+      </div>
+      <div>
+        <label class="block text-[13px] font-semibold uppercase tracking-wide mb-1 text-[#1A1600]" for="children-count">Children</label>
+        <input class="w-full min-h-[44px] bg-[#FFFFFF] border-2 border-[#1A1600] rounded-lg px-2 text-[14px] text-[#1A1600] focus:border-[#C00E0E] focus:ring-0" id="children-count" min="0" type="number" value="0">
+      </div>
+      <div>
+        <button class="tactile-btn w-full min-h-[44px] bg-[#C00E0E] text-[#FFFFFF] font-semibold text-[14px] border-2 border-[#1A1600] rounded-lg hard-shadow-sm px-4 whitespace-nowrap" type="submit">
+          Check Availability
+        </button>
+      </div>
+    </form>
+
+    <div aria-live="polite" class="mt-3 min-h-[28px] text-[14px] text-[#1A1600]" id="booking-results"></div>
+  </div>
+
+  <script>
+    (function () {
+      const checkinInput = document.getElementById('checkin-date');
+      const checkoutInput = document.getElementById('checkout-date');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingProperty = document.getElementById('booking-property');
+      const bookingResults = document.getElementById('booking-results');
+
+      function fmtDate(d) {
+        return d.toISOString().split('T')[0];
+      }
+
+      if (checkinInput && checkoutInput) {
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(today.getDate() + 1);
+        const todayStr = fmtDate(today);
+        const tomorrowStr = fmtDate(tomorrow);
+
+        checkinInput.min = todayStr;
+        checkinInput.value = todayStr;
+        checkoutInput.min = tomorrowStr;
+        checkoutInput.value = tomorrowStr;
+
+        checkinInput.addEventListener('change', () => {
+          if (!checkinInput.value) return;
+          const inDate = new Date(checkinInput.value + 'T00:00:00');
+          const nextDay = new Date(inDate);
+          nextDay.setDate(inDate.getDate() + 1);
+          const minOutStr = fmtDate(nextDay);
+          checkoutInput.min = minOutStr;
+          if (!checkoutInput.value || checkoutInput.value < minOutStr) {
+            checkoutInput.value = minOutStr;
+          }
+        });
+      }
+
+      if (bookingForm && bookingResults) {
+        bookingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const propName = bookingProperty ? bookingProperty.value : '';
+          const checkIn = checkinInput ? checkinInput.value : '';
+          const checkOut = checkoutInput ? checkoutInput.value : '';
+          const adults = document.getElementById('adults-count')?.value || '1';
+          const children = document.getElementById('children-count')?.value || '0';
+          bookingResults.textContent = `Selected: ${propName} · ${checkIn} to ${checkOut} · ${adults} adult(s), ${children} child(ren).`;
+        });
+      }
+    })();
+  </script>
+<script>window.dataLayer=window.dataLayer||[];document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.href||'';var prov=h.indexOf('cloudbeds.com')>-1?'cloudbeds':h.indexOf('ipms247.com')>-1?'ezee':h.indexOf('myxcaliber.com')>-1?'xcaliber':null;if(prov){window.dataLayer.push({event:'booking_click',provider:prov,page:location.pathname});}});</script></body>
+</html>
