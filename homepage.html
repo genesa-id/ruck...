@@ -1841,6 +1841,24 @@ header nav a{text-transform:uppercase !important}
 .rbs-change{min-height:44px;background:#fff;color:#1a1600;border:2px solid #1a1600;font-weight:700;cursor:pointer;padding:8px 14px;font-family:inherit}
 .rbs-change:hover{background:#ffd21f}
 .rbs-continue:focus,.rbs-change:focus{outline:3px solid #ffd21f;outline-offset:2px}
+.ss-overlay{position:fixed;inset:0;z-index:130;background:rgba(26,22,0,.62);display:flex;align-items:flex-start;justify-content:center;padding:20px 14px;overflow-y:auto}
+.ss-overlay[hidden]{display:none!important}
+.ss-dialog{background:#fffdf4;color:#1a1600;border:2px solid #1a1600;box-shadow:8px 8px 0 #1a1600;max-width:640px;width:100%;padding:22px;animation:bm-in .18s ease-out}
+.ss-dialog h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+.ss-sub{font-size:14px;color:#4a4636;line-height:1.5;margin:0 0 14px}
+.ss-input{width:100%;min-height:48px;border:2px solid #1a1600;background:#fff;color:#1a1600;padding:10px 12px;font-size:17px;font-family:inherit;border-radius:0}
+.ss-input:focus,.ss-close:focus,.ss-chip:focus,.ss-result:focus{outline:3px solid #ffd21f;outline-offset:2px}
+.ss-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.ss-chip{min-height:40px;border:2px solid #1a1600;background:#ffd21f;color:#1a1600;padding:7px 13px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.ss-chip:hover{background:#fff}
+.ss-results{margin:14px 0 0}
+.ss-result{display:block;width:100%;text-align:left;background:#fff;border:2px solid #1a1600;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-family:inherit;color:#1a1600}
+.ss-result:hover{background:#fff6d6}
+.ss-kind{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8a0000}
+.ss-title{display:block;font-size:17px;font-weight:700;margin:2px 0;line-height:1.3}
+.ss-snip{display:block;font-size:13px;color:#4a4636;line-height:1.5}
+.ss-empty{font-size:15px;font-weight:700;margin:16px 0 0;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.ss-dialog{animation:none}}
 @media(max-width:560px){.bm-grid2,.bm-grid3{grid-template-columns:1fr}.bm-dialog h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.bm-dialog{animation:none}}
 </style>
@@ -1900,6 +1918,28 @@ header nav a{text-transform:uppercase !important}
     </form>
   </div>
 </div>
+<!-- rucksack-site-search:start -->
+<div class="ss-overlay" id="site-search" hidden>
+  <div class="ss-dialog" role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+    <div style="display:flex;justify-content:space-between;gap:14px;align-items:flex-start">
+      <div>
+        <p class="bm-kicker">Search this website</p>
+        <h2 id="site-search-title">Find a page, room or article</h2>
+        <p class="ss-sub">Searches pages, rooms, blog articles and FAQ answers. To choose dates and book, use the Book Now button.</p>
+      </div>
+      <button type="button" class="bm-close ss-close" id="site-search-close" aria-label="Close site search">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <form id="site-search-form" role="search">
+      <label for="site-search-input" style="display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:5px">Search Rucksack Inn</label>
+      <input class="ss-input" id="site-search-input" type="search" placeholder="Try: check-in time, female dorm, group booking..." autocomplete="off">
+    </form>
+    <div class="ss-chips" id="site-search-chips" aria-label="Popular searches"></div>
+    <div class="ss-results" id="site-search-results" aria-live="polite"></div>
+  </div>
+</div>
+<!-- rucksack-site-search:end -->
 <script id="booking-modal-js">
 (function(){
   var overlay=document.getElementById("booking-modal");
@@ -2201,6 +2241,119 @@ header nav a{text-transform:uppercase !important}
     if(/^book (room|bed|suite|now)\b/i.test(text))return true;
     return false;
   }
+  // ---- Site content search (header magnifier) ----
+  var SITE_INDEX=[
+    ["Homepage — Everywhere You Roam, We're Home","homepage.html","Page","Book direct for the best prices across Singapore, Siargao and Melaka.","home main book direct locations explore"],
+    ["About Us — Our Story","about-us.html","Page","The Rucksack Inn story, awards and why travellers call it home.","about story history awards 2007 backpacker zine whoisinn"],
+    ["Rucksack Inn Temple Street – Chinatown","temple-street.html","Property · Singapore","52 Temple Street, Singapore 058597. Heritage shophouse hostel, 2 minutes from Chinatown MRT.","temple street chinatown singapore address dorm beds private room mrt"],
+    ["Rucksack Inn Tyrwhitt Road – Lavender","tyrwhitt-road.html","Property · Singapore","153A Tyrwhitt Road, Singapore 207566. Near Lavender MRT with dorms and private rooms.","tyrwhitt lavender singapore address dorm private room mrt"],
+    ["Rucksack Inn Siargao","siargao.html","Property · Philippines","General Luna, Siargao Island. Surf, pool, co-working and island dorms.","siargao philippines surf pool general luna dorm co-working"],
+    ["Rucksack Inn Premium Melaka","premium-melaka.html","Property · Malaysia","107, Jalan Banda Kaba, 75000 Bandar Hilir, Melaka. Premium rooms near Jonker Street.","melaka malacca premium family suite pool heritage"],
+    ["Female Dorms","female-dorms.html","Page","Female-only dormitories in Singapore, Siargao and Melaka with keycard access and privacy curtains.","female women dorm girls only safe privacy vanity lockers"],
+    ["Hostel Etiquette","etiquette.html","Page","Our hostel rules: quiet hours, shared spaces and considerate dorm manners.","etiquette rules house rules quiet shoes smoking dorm manners"],
+    ["Blog — Field Notes","blog.html","Blog","Stories and guides from Singapore, Siargao and Melaka.","blog articles stories guide field notes zine"],
+    ["Group Bookings — 10+ Guests","group-bookings.html","Page","Enquire for groups of 10 or more: schools, companies, families and retreats.","group 10 guests schools company retreat family bulk transport tours meals"],
+    ["Contact Us","contact-us.html","Page","Contact details for every property.","contact phone email whatsapp address"],
+    ["Franchising","franchising.html","Page","Franchise opportunities with Rucksack Inn.","franchise franchise opportunity partner business"],
+    ["Privacy Policy","privacy-policy.html","Page","How we handle personal data on this website.","privacy policy data gdpr terms"],
+    ["Single Bed in Mixed Dorm — Temple Street","temple-street.html#our-rooms","Room · Singapore","Dorm beds in mixed dormitories with lockers, air-con and shared bathrooms in Chinatown.","temple dorm bed mixed bunk locker"],
+    ["Private 6 Bed Room — Temple Street","temple-street.html#our-rooms","Room · Singapore","Private room for groups up to 6 with shared bathroom.","temple private group room 6 beds"],
+    ["Bed in 6-Bed Mix Dorm — Tyrwhitt Road","tyrwhitt-road.html#our-rooms","Room · Singapore","Mixed dorm bed near Lavender MRT with personal lockers.","tyrwhitt dorm bed mixed locker lavender"],
+    ["Female Dorm Bed (Ensuite) — Siargao","siargao.html#our-rooms","Room · Philippines","Female-only dorm with ensuite bathroom, privacy curtain and work desk.","siargao female dorm ensuite women bed"],
+    ["1 Bed in 4 Female Dorm — Melaka","premium-melaka.html#our-rooms","Room · Malaysia","Ground-floor female dorm with ensuite bathroom near Jonker Street.","melaka female dorm bed women ensuite"],
+    ["Family Suite — Melaka","premium-melaka.html#our-rooms","Room · Malaysia","Corner suite for families with garden view, lift access and air-conditioning.","melaka family suite premium garden view"],
+    ["Best Hostels for Concert-Goers in Singapore: Chinatown or Lavender?","blog.html","Article","Which neighbourhood suits your concert night, and the budget stay nearby.","concert gigs singapore chinatown lavender event music"],
+    ["Chinese New Year in Chinatown Singapore 2027","blog.html","Article","Light-up dates, bazaar nights, what closes, and where to stay over CNY.","chinese new year cny chinatown 2027 festival bazaar"],
+    ["New Year's Eve at Marina Bay 2026","blog.html","Article","Budget stays, free fireworks spots and getting home after midnight.","new year eve marina bay fireworks midnight budget"],
+    ["Arriving in Singapore Late at Night: Changi Airport to Chinatown or Lavender","blog.html","Article","Getting to the inn after the last train from Changi Airport.","changi airport late night arriving train mrt transport"],
+    ["Where to Stay for an Event at Suntec or Marina Bay Sands Expo, on a Budget","blog.html","Article","Budget bases near Suntec and Marina Bay Sands Expo halls.","suntec marina bay sands expo event budget conference"],
+    ["The Portuguese Settlement & Eurasian Melaka","blog.html","Article","Melaka's Portuguese Settlement and Eurasian heritage food and culture.","portuguese settlement eurasian melaka heritage food"],
+    ["Satay Celup: Melaka's Signature Hotpot & Where to Eat It","blog.html","Article","Where to eat Melaka's famous satay celup near the inn.","satay celup melaka food hotpot eat jonker"],
+    ["What are the check-in and check-out times at Rucksack Inn?","faq.html","FAQ","Check-in and check-out times for every property.","check-in check-out times hours arrival departure 3pm 10am noon"],
+    ["Can I book a stay at Rucksack Inn without a credit card?","faq.html","FAQ","Booking and payment options without a credit card.","credit card payment book without card cash"],
+    ["How can I pay at the Rucksack Inn property?","faq.html","FAQ","Ways to pay at the property.","pay payment cash card fees deposit"],
+    ["How do I cancel my booking at Rucksack Inn?","faq.html","FAQ","Cancellation steps and timing.","cancel cancellation refund policy"],
+    ["Can I change my booking at Rucksack Inn?","faq.html","FAQ","Changing dates or room type on an existing booking.","change modify dates booking amend"],
+    ["Does Rucksack Inn accept group booking?","faq.html","FAQ","Yes — see the Group Bookings enquiry for 10 or more guests.","group booking 10 guests enquiry"],
+    ["Can my friends and I stay in the same shared dormitory?","faq.html","FAQ","Staying together in shared dormitories.","friends same dormitory shared room together"],
+    ["Is a security deposit required at check-in?","faq.html","FAQ","Deposit amounts per property and how it is returned.","deposit security cash refund check-in amount"],
+    ["Can I check in late at night, including after a late flight?","faq.html","FAQ","Late arrival and self check-in options.","late check-in night flight arriving late kiosk"],
+    ["Can I enter and leave the property at night?","faq.html","FAQ","24-hour access for guests at our inns.","night access enter leave 24 hours keycard"],
+    ["What are the reception hours at each property?","faq.html","FAQ","Reception hours in Singapore, Siargao and Melaka.","reception hours front desk staffed open"],
+    ["Does Rucksack Inn offer luggage storage?","faq.html","FAQ","Luggage storage before check-in and after check-out.","luggage storage bags lockers checkout"],
+    ["Is free Wi-Fi available at Rucksack Inn?","faq.html","FAQ","Free Wi-Fi coverage in rooms and common areas.","wifi wi-fi internet free connect"],
+    ["Can you help arrange tours or transportation?","faq.html","FAQ","Tours and transport arranged with local partners.","tours transport arrange trips activities"],
+    ["Which properties have laundry facilities?","faq.html","FAQ","Laundry availability per property.","laundry washing clothes self-service"],
+    ["Are the rooms air-conditioned?","faq.html","FAQ","Air-conditioning in dorms and private rooms.","aircon air-conditioned temperature fan dorm"],
+    ["Are pets allowed at Rucksack Inn?","faq.html","FAQ","Pets policy across our inns.","pets animals dogs allowed"],
+    ["Are there hair dryers and ironing boards?","faq.html","FAQ","Hair dryers and ironing boards on request.","hair dryer ironing board iron amenities"],
+    ["Which properties have swimming pools, and what are the opening hours?","faq.html","FAQ","Pool locations and opening hours, including Siargao.","pool swimming hours siargao melaka opening"],
+    ["Which properties provide towels?","faq.html","FAQ","Towel rental and provision per property.","towels rental beach towel"],
+    ["Is breakfast available at Rucksack Inn?","faq.html","FAQ","Breakfast inclusion per property.","breakfast morning meal included free"],
+    ["Are there guest kitchens?","faq.html","FAQ","Guest kitchen facilities per property.","kitchen guest kitchen cooking pantry cook"],
+    ["Can I consume food and drinks in the room?","faq.html","FAQ","Food and drink rules in dorms and private rooms.","food drinks eat room dorm rules"]
+  ];
+  var ssOverlay=document.getElementById("site-search"), ssInput=document.getElementById("site-search-input"),
+      ssResults=document.getElementById("site-search-results"), ssForm=document.getElementById("site-search-form"),
+      ssClose=document.getElementById("site-search-close"), ssChips=document.getElementById("site-search-chips");
+  var ssLastTrigger=null, ssHits=[];
+  ["check-in time","female dorm","group booking","deposit","pool hours","late check-in","breakfast","Siargao"].forEach(function(term){
+    var chip=document.createElement("button");chip.type="button";chip.className="ss-chip";chip.textContent=term;
+    chip.addEventListener("click",function(){ssInput.value=term;ssRender(term);ssInput.focus();});
+    if(ssChips)ssChips.appendChild(chip);
+  });
+  function ssRender(q){
+    ssHits=[];
+    if(!ssResults)return;
+    while(ssResults.firstChild)ssResults.removeChild(ssResults.firstChild);
+    var query=(q||"").trim().toLowerCase();
+    if(!query){var hint=document.createElement("p");hint.className="ss-empty";hint.textContent="Start typing above, or tap a popular search.";ssResults.appendChild(hint);return;}
+    var terms=query.split(/\s+/);
+    var hits=SITE_INDEX.filter(function(e){var hay=(e[0]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();return terms.every(function(t){return hay.indexOf(t)>-1;});});
+    ssHits=hits;
+    if(!hits.length){var empty=document.createElement("p");empty.className="ss-empty";empty.textContent='No results for "'+query+'". Try different words, or browse the pages from the menu.';ssResults.appendChild(empty);return;}
+    hits.forEach(function(e){
+      var btn=document.createElement("button");btn.type="button";btn.className="ss-result";
+      var kind=document.createElement("span");kind.className="ss-kind";kind.textContent=e[2];
+      var title=document.createElement("span");title.className="ss-title";title.textContent=e[0];
+      var snip=document.createElement("span");snip.className="ss-snip";snip.textContent=e[3];
+      btn.appendChild(kind);btn.appendChild(title);btn.appendChild(snip);
+      btn.addEventListener("click",function(){window.location.href=e[1];});
+      ssResults.appendChild(btn);
+    });
+  }
+  function openSiteSearch(trigger){
+    if(!ssOverlay)return;
+    ssLastTrigger=trigger||document.activeElement;
+    ssOverlay.hidden=false;
+    document.body.style.overflow="hidden";
+    ssRender(ssInput?ssInput.value:"");
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:"site_search_open",page:location.pathname});
+    setTimeout(function(){if(ssInput){ssInput.focus();ssInput.select();}},0);
+  }
+  function closeSiteSearch(){
+    if(!ssOverlay)return;
+    ssOverlay.hidden=true;
+    document.body.style.overflow="";
+    if(ssLastTrigger&&ssLastTrigger.focus)ssLastTrigger.focus();
+  }
+  if(ssOverlay){
+    if(ssClose)ssClose.addEventListener("click",closeSiteSearch);
+    ssOverlay.addEventListener("click",function(e){if(e.target===ssOverlay)closeSiteSearch();});
+    ssOverlay.addEventListener("keydown",function(e){
+      if(e.key==="Escape"){e.preventDefault();closeSiteSearch();return;}
+      if(e.key!=="Tab")return;
+      var f=ssOverlay.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])');
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    });
+  }
+  if(ssInput)ssInput.addEventListener("input",function(){ssRender(ssInput.value);});
+  if(ssForm)ssForm.addEventListener("submit",function(e){e.preventDefault();if(ssHits.length)window.location.href=ssHits[0][1];});
+  document.querySelectorAll('button[aria-label="Search availability"]').forEach(function(b){b.setAttribute("aria-label","Search website");b.setAttribute("title","Search website");b.removeAttribute("aria-controls");b.setAttribute("aria-haspopup","dialog");});
   document.querySelectorAll("a").forEach(function(a){
     if(!isBookingCta(a)||isBookingCta(a)==="search")return;
     var t9=((a.textContent||"").trim().replace(/\s+/g," "));
@@ -2210,11 +2363,8 @@ header nav a{text-transform:uppercase !important}
   document.addEventListener("click",function(e){
     var a=e.target&&e.target.closest?e.target.closest("a,button"):null;
     if(!a||overlay.contains(a))return;
-    var searchBtnHit=(a.tagName==="BUTTON"&&((a.getAttribute("aria-label")||"").toLowerCase()==="search availability"))||(a.id&&a.id.indexOf("search-availability")>-1);
-    if(searchBtnHit){
-      var panelEl=document.getElementById("search-availability-panel")||document.getElementById("availability-panel");
-      if(panelEl)return;
-    }
+    var searchBtnHit=(a.tagName==="BUTTON"&&(((a.getAttribute("aria-label")||"").toLowerCase()==="search availability")||((a.getAttribute("aria-label")||"").toLowerCase()==="search website")))||(a.id&&a.id.indexOf("search-availability")>-1)||(a.id==="search-toggle-btn");
+    if(searchBtnHit){ e.preventDefault();e.stopPropagation(); openSiteSearch(a); return; }
     var headerBookNow=a.closest&&a.closest("header")&&/^book now$/i.test(((a.textContent||"").trim().replace(/\s+/g," ")));
     if(headerBookNow){
       var pageKeyNow=keyForPage();
