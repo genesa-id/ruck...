@@ -1317,7 +1317,7 @@
     if(!ENGINES[key])key="temple";
     if(!data.checkin&&!data.checkout){var today0=new Date();data.checkin=fmt(today0);data.checkout=fmt(plusDays(today0,1));}
     var n=nightsFromValues(data.checkin,data.checkout);
-    var adults=parseInt(data.adults,10);
+    var adults=parseInt(data.adults,10);if(isNaN(adults))adults=1;
     var res=document.getElementById("booking-results");
     if(!data.checkin||!data.checkout||n===null||n<1){
       if(res)res.textContent="Please pick a check-out date after your check-in date.";
