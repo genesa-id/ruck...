@@ -218,6 +218,8 @@ a.button{display:inline-block;margin-top:24px;background:#C00E0E;color:#fff;text
     var nums=f.querySelectorAll('input[type="number"]');
     if(nums[0])out.adults=nums[0].value;
     if(nums[1])out.children=nums[1].value;
+    var adByName=f.querySelector('[name="adults"]');if(adByName&&adByName.value)out.adults=adByName.value;
+    var chByName=f.querySelector('[name="children"]');if(chByName&&chByName.value)out.children=chByName.value;
     var promo=f.querySelector('input[name="promo"]');
     if(promo)out.promo=promo.value;
     return out;
