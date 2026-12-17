@@ -1295,6 +1295,27 @@
     clearMessages();
     renderResults({key:key,checkin:inEl.value,checkout:outEl.value,nights:n,adults:adults,children:children,promo:promo});
   });
+  function isHomepagePath(){var p=location.pathname.toLowerCase();return p.indexOf("homepage")>-1||p.indexOf("index.html")>-1||/\/$/.test(p);}
+  function nightsFromValues(ci,co){var a=parseDate(ci),b=parseDate(co);if(!a||!b)return null;return Math.round((b-a)/86400000);}
+  function closeHomePanels(){var panel=document.getElementById("search-availability-panel");if(panel)panel.classList.add("hidden");var btn=document.getElementById("search-availability-btn");if(btn)btn.setAttribute("aria-expanded","false");}
+  function renderFromFields(data,triggerEl){
+    var key=data.property||keyForPage()||"temple";
+    if(!ENGINES[key])key="temple";
+    var n=nightsFromValues(data.checkin,data.checkout);
+    var adults=parseInt(data.adults,10);
+    var res=document.getElementById("booking-results");
+    if(!data.checkin||!data.checkout||n===null||n<1){
+      if(res)res.textContent="Please pick a check-out date after your check-in date.";
+      var coEl=document.getElementById("checkout-date")||document.getElementById("header-checkout");
+      if(coEl)coEl.focus();
+      return false;
+    }
+    if(!adults||adults<1){if(res)res.textContent="Please add at least 1 adult.";return false;}
+    var children=parseInt(data.children||"0",10);if(isNaN(children)||children<0)children=0;
+    closeHomePanels();
+    renderResults({key:key,checkin:data.checkin,checkout:data.checkout,nights:n,adults:adults,children:children,promo:(data.promo||"").trim()});
+    return true;
+  }
   function isBookingCta(a){
     var text=((a.textContent||"").trim().replace(/\s+/g," "));
     var href=a.getAttribute("href")||"";
@@ -1319,6 +1340,15 @@
       else return;
     }
     e.preventDefault();e.stopPropagation();
+    var linkText=((a.textContent||"").trim().replace(/\s+/g," "));
+    if(isHomepagePath()&&/^check availability/i.test(linkText)){
+      var srcForm=a.closest?a.closest("form"):null;
+      var direct=fieldsFromForm(srcForm);
+      if(!direct.checkin){var pb2=pageBookingFields();direct.checkin=pb2.checkin;direct.checkout=pb2.checkout;if(!direct.adults)direct.adults=pb2.adults;if(!direct.children)direct.children=pb2.children;if(!direct.property)direct.property=keyForPage();}
+      lastContext="";
+      renderFromFields(direct,a);
+      return;
+    }
     var data=pageBookingFields();
     var prop="";
     if(a.dataset&&a.dataset.property)prop=keyForText(a.dataset.property);
@@ -1347,6 +1377,11 @@
     e.preventDefault();e.stopPropagation();
     var data=fieldsFromForm(f);
     var trigger=f.querySelector('button[type="submit"],button,input[type="submit"]')||f;
+    if(isHomepagePath()&&(f.id==="booking-form"||f.id==="header-availability-form")){
+      lastContext="";
+      renderFromFields(data,trigger);
+      return;
+    }
     openModal({trigger:trigger,property:data.property||keyForPage(),checkin:data.checkin,checkout:data.checkout,adults:data.adults,children:data.children,context:"",label:"form"});
   },true);
 })();
