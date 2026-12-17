@@ -1059,7 +1059,7 @@
       nightsEl=document.getElementById("booking-modal-nights"), noteEl=document.getElementById("booking-modal-note"),
       errEl=document.getElementById("booking-modal-error"), statusEl=document.getElementById("booking-modal-status"),
       ctxEl=document.getElementById("booking-modal-context"), closeBtn=document.getElementById("booking-modal-close");
-  var lastTrigger=null, lastContext="";
+  var lastTrigger=null, lastContext="", lastSearch=null;
   function pad(n){return (n<10?"0":"")+n;}
   function fmt(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
   function parseDate(v){return v?new Date(v+"T00:00:00"):null;}
@@ -1276,6 +1276,7 @@
     overlay.hidden=true;
     document.body.style.overflow="";
     window.dataLayer=window.dataLayer||[];
+    lastSearch={key:o.key,checkin:o.checkin,checkout:o.checkout,nights:o.nights,adults:o.adults,children:o.children,promo:o.promo};
     window.dataLayer.push({event:"booking_search_results",property:o.key,provider:PROVIDER[o.key],page:location.pathname,nights:o.nights,adults:o.adults,children:o.children,resultCount:rooms.length});
     try{title.focus({preventScroll:true});}catch(err){title.focus();}
     var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1301,12 +1302,14 @@
   function renderFromFields(data,triggerEl){
     var key=data.property||keyForPage()||"temple";
     if(!ENGINES[key])key="temple";
+    if(!data.checkin&&!data.checkout){var today0=new Date();data.checkin=fmt(today0);data.checkout=fmt(plusDays(today0,1));}
     var n=nightsFromValues(data.checkin,data.checkout);
     var adults=parseInt(data.adults,10);
     var res=document.getElementById("booking-results");
     if(!data.checkin||!data.checkout||n===null||n<1){
       if(res)res.textContent="Please pick a check-out date after your check-in date.";
       var coEl=document.getElementById("checkout-date")||document.getElementById("header-checkout");
+      if(!coEl&&triggerEl){var ff2=triggerEl.closest?triggerEl.closest("form"):null;var pool=ff2||triggerEl;if(pool&&pool.querySelectorAll){var dts9=pool.querySelectorAll('input[type="date"]');coEl=dts9[1]||dts9[0];}}
       if(coEl)coEl.focus();
       return false;
     }
@@ -1330,10 +1333,43 @@
     if(/^book (room|bed|suite|now)\b/i.test(text))return true;
     return false;
   }
-  document.querySelectorAll("a").forEach(function(a){if(isBookingCta(a)&&isBookingCta(a)!=="search")a.setAttribute("aria-haspopup","dialog");});
+  document.querySelectorAll("a").forEach(function(a){
+    if(!isBookingCta(a)||isBookingCta(a)==="search")return;
+    var t9=((a.textContent||"").trim().replace(/\s+/g," "));
+    if(a.closest&&a.closest("header")&&/^book now$/i.test(t9)&&(isHomepagePath()||keyForPage()))return;
+    a.setAttribute("aria-haspopup","dialog");
+  });
   document.addEventListener("click",function(e){
     var a=e.target&&e.target.closest?e.target.closest("a,button"):null;
     if(!a||overlay.contains(a))return;
+    var searchBtnHit=(a.tagName==="BUTTON"&&((a.getAttribute("aria-label")||"").toLowerCase()==="search availability"))||(a.id&&a.id.indexOf("search-availability")>-1);
+    if(searchBtnHit){
+      var panelEl=document.getElementById("search-availability-panel")||document.getElementById("availability-panel");
+      if(panelEl)return;
+    }
+    var headerBookNow=a.closest&&a.closest("header")&&/^book now$/i.test(((a.textContent||"").trim().replace(/\s+/g," ")));
+    if(headerBookNow){
+      var pageKeyNow=keyForPage();
+      if(pageKeyNow){
+        e.preventDefault();e.stopPropagation();
+        var nowUrl=ENGINES[pageKeyNow],nowAdults=1,nowChildren=0,nowNights=null;
+        if(lastSearch&&lastSearch.key===pageKeyNow){nowUrl=buildEngineUrl(pageKeyNow,lastSearch.checkin,lastSearch.checkout,lastSearch.adults,lastSearch.children,lastSearch.promo);nowAdults=lastSearch.adults;nowChildren=lastSearch.children;nowNights=lastSearch.nights;}
+        window.dataLayer=window.dataLayer||[];
+        window.dataLayer.push({event:"booking_click",provider:PROVIDER[pageKeyNow],property:pageKeyNow,page:location.pathname,source:"header_book_now",nights:nowNights,adults:nowAdults,children:nowChildren});
+        window.open(nowUrl,"_blank","noopener");
+        return;
+      }
+      if(isHomepagePath()){
+        e.preventDefault();e.stopPropagation();
+        var barEl=document.getElementById("booking-bar");
+        if(barEl){
+          var rmNow=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          barEl.scrollIntoView({behavior:rmNow?"auto":"smooth",block:"center"});
+          setTimeout(function(){var ci9=document.getElementById("checkin-date");if(ci9)ci9.focus();},rmNow?0:650);
+        }
+        return;
+      }
+    }
     var kind=isBookingCta(a);
     if(!kind){
       if(a.tagName==="BUTTON"&&(a.getAttribute("aria-label")||"").toLowerCase()==="search availability")kind="search";
@@ -1377,9 +1413,11 @@
     e.preventDefault();e.stopPropagation();
     var data=fieldsFromForm(f);
     var trigger=f.querySelector('button[type="submit"],button,input[type="submit"]')||f;
-    if(isHomepagePath()&&(f.id==="booking-form"||f.id==="header-availability-form")){
+    if((isHomepagePath()&&(f.id==="booking-form"||f.id==="header-availability-form"))||inPanel){
       lastContext="";
-      renderFromFields(data,trigger);
+      if(!renderFromFields(data,trigger)&&!document.getElementById("booking-results")){
+        openModal({trigger:trigger,property:data.property||keyForPage(),checkin:data.checkin,checkout:data.checkout,adults:data.adults,children:data.children,context:"",label:"form"});
+      }
       return;
     }
     openModal({trigger:trigger,property:data.property||keyForPage(),checkin:data.checkin,checkout:data.checkout,adults:data.adults,children:data.children,context:"",label:"form"});
