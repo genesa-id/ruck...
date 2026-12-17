@@ -714,7 +714,7 @@
 </div>
 </footer>
 <!-- LIGHTBOX DIALOG -->
-<div aria-labelledby="lightbox-counter" aria-modal="true" class="fixed inset-0 z-[100] bg-on-tertiary-fixed/90 flex items-center justify-center p-6" hidden="" id="gallery-lightbox" role="dialog">
+<div aria-labelledby="lightbox-counter" aria-modal="true" class="hidden fixed inset-0 z-[100] bg-on-tertiary-fixed/90 flex items-center justify-center p-6" hidden="" id="gallery-lightbox" role="dialog">
 <div class="bg-surface border-2 border-on-surface zine-shadow max-w-4xl w-full p-6 relative">
 <div class="flex items-center justify-between mb-4">
 <p class="font-label-md text-label-md uppercase text-on-surface" id="lightbox-counter">1 of 4</p>
@@ -854,11 +854,13 @@
         lastTriggerBtn = trigger;
         updateLightbox(index);
         lightbox.hidden = false;
+        lightbox.classList.remove('hidden');
         lbClose.focus();
       }
 
       function closeLightbox() {
         lightbox.hidden = true;
+        lightbox.classList.add('hidden');
         if (lastTriggerBtn) lastTriggerBtn.focus();
       }
 
